@@ -1,25 +1,29 @@
 class Solution {
 public:
-    void merge(vector<int>& A, int m, vector<int>& B, int n) {
-        int idx=m+n-1;
-        int i=m-1;
-        int j=n-1;
-        while(i>=0 && j>=0){
-            if(A[i]>=B[j]){
-                A[idx]=A[i];
-                idx--;
-                i--;
+    void merge(vector<int>& nums1, int m, vector<int>& nums2, int n) {
+        int i=0;
+        int j=0;
+        vector<int>ans;
+        while(i<m && j<n){
+            if(nums1[i]<nums2[j]){
+                ans.push_back(nums1[i]);
+                i++;
             }
             else{
-                A[idx]=B[j];
-                idx--;
-                j--;
+                ans.push_back(nums2[j]);
+                j++;
             }
         }
-        while(j>=0){
-            A[idx]=B[j];
-            idx--;
-            j--;
+        while(i<m){
+            ans.push_back(nums1[i]);
+            i++;
+        }
+         while(j<n){
+            ans.push_back(nums2[j]);
+            j++;
+        }
+        for(int idx=0;idx<ans.size();idx++){
+            nums1[idx]=ans[idx];
         }
     }
 };
